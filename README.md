@@ -160,6 +160,13 @@ If you are upgrading from version 2.x, please refer to the [Migration Guide](v3_
 - [SEP support matrices](compatibility/sep/)
 
 
+## Development
+
+- Install dependencies with `flutter pub get`.
+- Analyze with `dart analyze lib/ --fatal-warnings` and run the unit suite with `flutter test test/unit/`.
+- Check formatting with `dart format --output=none --set-exit-if-changed lib test example/lib tool`.
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup details and [AGENTS.md](AGENTS.md) for the definition of done.
+
 ## Feedback
 
 If you're using this SDK, feedback helps improve it:
