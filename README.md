@@ -69,8 +69,6 @@ Set your app's iOS deployment target to 15.0 or higher (`platform :ios, '15.0'` 
 
 Import the SDK with `import 'package:stellar_flutter_sdk/stellar_flutter_sdk.dart';`. The snippets assume the relevant builders and an `Asset`, `Network`, and `StellarSDK` instance are in scope.
 
-## Quick examples
-
 ### Send a payment
 
 Transfer XLM between accounts:
