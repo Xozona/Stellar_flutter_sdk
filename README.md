@@ -39,6 +39,12 @@ Build and sign Stellar transactions, query [Horizon](https://developers.stellar.
 - [License](#license)
 - [Acknowledgements](#acknowledgements)
 
+## Requirements
+
+- Dart SDK `>=3.8.0 <4.0.0` and Flutter `>=3.32.0`, matching `pubspec.yaml`.
+- iOS 15.0 or newer as the deployment target. Smart account passkey features additionally need iOS 16 at runtime.
+- Flutter web is supported; 64-bit integers use `BigInt` to stay exact on the web.
+
 ## Installation
 
 ```yaml
