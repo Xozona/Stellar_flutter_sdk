@@ -195,3 +195,7 @@ The same capabilities are available for other platforms:
 - [Stellar SDK for PHP](https://github.com/Soneso/stellar-php-sdk)
 - Other Stellar SDKs are listed in the [Stellar developer documentation](https://developers.stellar.org/docs/tools/sdks)
 
+## License
+
+MIT. See [LICENSE](LICENSE).
+
