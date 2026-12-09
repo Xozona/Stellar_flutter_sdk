@@ -167,6 +167,10 @@ If you are upgrading from version 2.x, please refer to the [Migration Guide](v3_
 - Check formatting with `dart format --output=none --set-exit-if-changed lib test example/lib tool`.
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup details and [AGENTS.md](AGENTS.md) for the definition of done.
 
+## Security
+
+Please report suspected vulnerabilities privately instead of opening a public issue. See [SECURITY.md](SECURITY.md) for the disclosure process and the supported versions. Do not include secret seeds or signed transaction envelopes in public reports.
+
 ## Feedback
 
 If you're using this SDK, feedback helps improve it:
