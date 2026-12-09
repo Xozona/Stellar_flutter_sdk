@@ -288,6 +288,22 @@ Yes, since version 3.0.0. 64-bit integers are `BigInt`, so values stay exact on 
 **Where is the API reference?**
 The generated [API reference](https://soneso.github.io/stellar_flutter_sdk/) documents every public declaration. The guides under [documentation/](documentation/) cover tasks end to end.
 
+## Troubleshooting
+
+Most failures surface as a result code on the submission response. See [error handling](documentation/sdk-usage.md#error-handling) for the full flow.
+
+| Symptom | Likely cause | Fix |
+|---------|--------------|-----|
+| `tx_bad_seq` | The account sequence number changed since you loaded it. | Reload the account with `sdk.accounts.account()` and rebuild the transaction. |
+| `tx_insufficient_fee` | The fee is below the current network minimum. | Raise the fee for the current network load. |
+| `tx_insufficient_balance` | Not enough XLM to cover the fee and reserves. | Fund the account and keep the minimum reserve available. |
+| `op_no_trust` | The destination has no trustline for the asset. | Create the trustline on the destination first. |
+| `op_underfunded` | The source lacks the asset amount. | Check the source balance against the amount sent. |
+| `op_low_reserve` | The operation would drop the account below the minimum reserve. | Leave enough XLM for the base reserve and open trustlines. |
+| A valid signature is rejected | Signed with the wrong network passphrase. | Sign with the passphrase of the target network. |
+
+For HTTP errors when querying Horizon, catch `ErrorResponse` and read its `code` and `body`. For a failed submission, read `response.extras?.resultCodes` for the transaction and operation result codes.
+
 ## Development
 
 - Install dependencies with `flutter pub get`.
