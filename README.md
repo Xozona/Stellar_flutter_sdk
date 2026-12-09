@@ -271,6 +271,23 @@ XdrSCVal result = await client.invokeMethod(
 );
 ```
 
+## FAQ
+
+**Does the SDK support mainnet, testnet, and futurenet?**
+Yes. Use `StellarSDK.PUBLIC` with `Network.PUBLIC`, `StellarSDK.TESTNET` with `Network.TESTNET`, or `StellarSDK.FUTURENET` with `Network.FUTURENET`. Always sign with the passphrase of the network you submit to.
+
+**How do I fund a testnet account?**
+Call `FriendBot.fundTestAccount(accountId)`. It only works on testnet; on the public network an existing funded account creates new accounts with `CreateAccountOperationBuilder`.
+
+**Why must I load the account before building a transaction?**
+The `AccountResponse` holds the current sequence number that `TransactionBuilder` reads. A stale sequence number fails with `tx_bad_seq`, so reload the account and rebuild.
+
+**Does the SDK work on Flutter web?**
+Yes, since version 3.0.0. 64-bit integers are `BigInt`, so values stay exact on the web. See [Web Support](#web-support).
+
+**Where is the API reference?**
+The generated [API reference](https://soneso.github.io/stellar_flutter_sdk/) documents every public declaration. The guides under [documentation/](documentation/) cover tasks end to end.
+
 ## Development
 
 - Install dependencies with `flutter pub get`.
