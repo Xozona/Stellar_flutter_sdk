@@ -183,3 +183,8 @@ If you are using this SDK, feedback helps improve it:
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+
+## Versioning
+
+This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). See [CHANGELOG.md](CHANGELOG.md) and the [migration guide](v3_migration_guide.md) for released changes.
+
