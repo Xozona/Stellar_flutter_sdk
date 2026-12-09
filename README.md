@@ -62,6 +62,10 @@ Requires Dart SDK >=3.8.0 <4.0.0 and Flutter >=3.32.0.
 
 Set your app's iOS deployment target to 15.0 or higher (`platform :ios, '15.0'` in `ios/Podfile`, and the Xcode project's iOS Deployment Target). Smart account passkey features additionally require iOS 16 at runtime; on iOS 15 those calls return a not-supported result while the rest of the SDK works normally.
 
+## Quick start
+
+Import the SDK with `import 'package:stellar_flutter_sdk/stellar_flutter_sdk.dart';`. The snippets assume the relevant builders and an `Asset`, `Network`, and `StellarSDK` instance are in scope.
+
 ## Quick examples
 
 ### Send a payment
