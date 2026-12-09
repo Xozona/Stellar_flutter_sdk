@@ -12,4 +12,6 @@ example/android/
 example/.dart_tool/
 AGENTS.md
 CLAUDE.md
+SECURITY.md
+SUPPORT.md
 *.log
