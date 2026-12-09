@@ -188,3 +188,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). See [CHANGELOG.md](CHANGELOG.md) and the [migration guide](v3_migration_guide.md) for released changes.
 
+## Related SDKs
+
+The same capabilities are available for other platforms:
+
+- [Stellar SDK for PHP](https://github.com/Soneso/stellar-php-sdk)
+- Other Stellar SDKs are listed in the [Stellar developer documentation](https://developers.stellar.org/docs/tools/sdks)
+
