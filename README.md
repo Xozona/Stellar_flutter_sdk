@@ -197,6 +197,80 @@ If you are upgrading from version 2.x, please refer to the [Migration Guide](v3_
 - [SEP support matrices](compatibility/sep/)
 
 
+## Common tasks
+
+Short, self-contained snippets for frequent jobs. The [SDK usage guide](documentation/sdk-usage.md) has the full detail behind each one.
+
+### Load an account and read its balances
+
+```dart
+StellarSDK sdk = StellarSDK.TESTNET;
+AccountResponse account = await sdk.accounts.account(accountId);
+for (Balance balance in account.balances) {
+  print('${balance.assetType} ${balance.balance}');
+}
+```
+
+### Create a new account
+
+```dart
+CreateAccountOperation createOp =
+    CreateAccountOperationBuilder(newAccountId, '10').build();
+```
+
+### Trust an asset
+
+```dart
+Asset usd = AssetTypeCreditAlphaNum4('USD', issuerAccountId);
+ChangeTrustOperation trustOp = ChangeTrustOperationBuilder(usd, '10000').build();
+```
+
+### Store data on an account
+
+```dart
+import 'dart:convert';
+import 'dart:typed_data';
+
+ManageDataOperation setData = ManageDataOperationBuilder(
+  'config',
+  Uint8List.fromList(utf8.encode('production')),
+).build();
+ManageDataOperation deleteData = ManageDataOperationBuilder('config', null).build();
+```
+
+### Stream incoming payments
+
+```dart
+import 'dart:async';
+
+StreamSubscription<OperationResponse> sub = sdk.payments
+    .forAccount(accountId)
+    .cursor('now')
+    .stream()
+    .listen((OperationResponse op) {
+  if (op is PaymentOperationResponse) {
+    print('${op.amount} from ${op.from}');
+  }
+});
+```
+
+### Call a Soroban contract
+
+```dart
+SorobanClient client = await SorobanClient.forClientOptions(
+  options: ClientOptions(
+    sourceAccountKeyPair: keyPair,
+    contractId: contractId,
+    network: Network.TESTNET,
+    rpcUrl: 'https://soroban-testnet.stellar.org',
+  ),
+);
+XdrSCVal result = await client.invokeMethod(
+  name: 'hello',
+  args: [XdrSCVal.forSymbol('World')],
+);
+```
+
 ## Development
 
 - Install dependencies with `flutter pub get`.
