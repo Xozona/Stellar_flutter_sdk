@@ -171,13 +171,14 @@ If you are upgrading from version 2.x, please refer to the [Migration Guide](v3_
 
 Please report suspected vulnerabilities privately instead of opening a public issue. See [SECURITY.md](SECURITY.md) for the disclosure process and the supported versions. Do not include secret seeds or signed transaction envelopes in public reports.
 
-## Feedback
+## Community and support
 
-If you're using this SDK, feedback helps improve it:
+If you are using this SDK, feedback helps improve it:
 
 - [Report a bug](https://github.com/Soneso/stellar_flutter_sdk/issues/new?template=bug_report.yml)
 - [Request a feature](https://github.com/Soneso/stellar_flutter_sdk/issues/new?template=feature_request.yml)
-- [Start a discussion](https://github.com/Soneso/stellar_flutter_sdk/discussions)
+- [Ask a question or start a discussion](https://github.com/Soneso/stellar_flutter_sdk/discussions)
+- Read [SUPPORT.md](SUPPORT.md) for the available support channels
 
 ## Contributing
 
