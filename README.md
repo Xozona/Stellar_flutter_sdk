@@ -113,6 +113,43 @@ XdrSCVal result = await client.invokeMethod(name: 'hello', args: [XdrSCVal.forSy
 
 For complete walkthroughs, see the [documentation](documentation/).
 
+### Your first end-to-end transaction
+
+This walkthrough creates two accounts on testnet, funds them with FriendBot, sends a payment, and reads the result. It matches the [quick-start guide](documentation/quick-start.md).
+
+```dart
+import 'package:stellar_flutter_sdk/stellar_flutter_sdk.dart';
+
+Future<void> main() async {
+  KeyPair alice = KeyPair.random();
+  KeyPair bob = KeyPair.random();
+
+  await FriendBot.fundTestAccount(alice.accountId);
+  await FriendBot.fundTestAccount(bob.accountId);
+
+  StellarSDK sdk = StellarSDK.TESTNET;
+  AccountResponse aliceAccount = await sdk.accounts.account(alice.accountId);
+
+  PaymentOperation payment = PaymentOperationBuilder(
+    bob.accountId,
+    Asset.NATIVE,
+    '100',
+  ).build();
+
+  Transaction transaction = TransactionBuilder(aliceAccount)
+      .addOperation(payment)
+      .build();
+  transaction.sign(alice, Network.TESTNET);
+
+  SubmitTransactionResponse response = await sdk.submitTransaction(transaction);
+  if (response.success) {
+    print('Payment sent: ${response.hash}');
+  }
+}
+```
+
+For the public network, replace `StellarSDK.TESTNET` with `StellarSDK.PUBLIC` and `Network.TESTNET` with `Network.PUBLIC`.
+
 ## Supported networks
 
 The `Network` helper supplies the passphrase for a network, and each client takes a Horizon or RPC URL:
